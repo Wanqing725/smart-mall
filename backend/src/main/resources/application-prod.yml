@@ -1,0 +1,53 @@
+# 生产环境配置：请通过环境变量 / 配置中心注入真实值，切勿明文提交
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://your-prod-host:3306/smart_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=true&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:your-username}
+    password: ${DB_PASSWORD:your-password}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 50
+      idle-timeout: 30000
+      connection-timeout: 30000
+      max-lifetime: 1800000
+  data:
+    redis:
+      host: ${REDIS_HOST:your-redis-host}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:your-redis-password}
+      database: 0
+      timeout: 10s
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 0
+          max-wait: 5s
+
+smartmall:
+  jwt:
+    # 生产密钥通过环境变量注入，长度需不小于 32 字节
+    secret: ${JWT_SECRET:please-change-me-in-production-secret}
+    # Access Token 有效期：2 小时
+    access-expiration: 7200000
+    # Refresh Token 有效期：7 天
+    refresh-expiration: 604800000
+    header: Authorization
+    token-prefix: "Bearer "
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://your-minio-host:9000}
+  access-key: ${MINIO_ACCESS_KEY:your-minio-access-key}
+  secret-key: ${MINIO_SECRET_KEY:your-minio-secret-key}
+  bucket: ${MINIO_BUCKET:smart-mall}
+
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY:please-set-deepseek-api-key}
+  base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+  model: ${DEEPSEEK_MODEL:deepseek-chat}
+
+logging:
+  level:
+    com.smartmall: info
+    org.springframework.security: warn
